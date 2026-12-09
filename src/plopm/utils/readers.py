@@ -13,6 +13,7 @@ import csv
 import datetime
 import os
 import sys
+import re
 from contextlib import nullcontext
 
 import numpy as np
@@ -1437,7 +1438,7 @@ def read_quantity(
             ops = names[1::2]
             for j, val in enumerate(names[2::2]):
                 if val[0].isdigit() and not val[-1].isdigit():
-                    q1 = data.unrst[val[1:].upper(), int(val[0])]
+                    q1 = data.unrst[re.search(r"[A-Z]+",val.upper()).group(), int(re.search(r"[0-9]+",val).group())]
                 elif val[0].isdigit() and val[-1].isdigit():
                     q1 = np.full_like(values, float(val))
                 elif data.init.count(val.upper()):
